@@ -1,0 +1,33 @@
+import express, { type Request, type Response } from "express";
+import globalErrorHandler from "./middleware/error.middleware";
+import { authRoute } from "./modules/auth/auth.route";
+
+const app = express();
+
+// Middleware
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Root route
+app.get("/", (req: Request, res: Response) => {
+  res.status(200).json({
+    success: true,
+    message: "Welcome to EventHive API",
+  });
+});
+
+// Authentication module
+app.use("/api/v1/auth", authRoute);
+
+// Global error handler
+app.use(globalErrorHandler);
+
+// Health check route
+app.get("/health", (req: Request, res: Response) => {
+  res.status(200).json({
+    success: true,
+    message: "EventHive server is healthy",
+  });
+});
+
+export default app;
