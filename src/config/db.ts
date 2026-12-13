@@ -16,6 +16,7 @@ export const connectDB = async (): Promise<void> => {
 
     client.release();
     await createUsersTable();
+    await createEventsTable();
   } catch (error) {
     console.error("Database Connection Failed:", error);
     throw error;
@@ -44,6 +45,41 @@ const createUsersTable = async (): Promise<void> => {
     console.error("Users Table Creation Failed:", error);
     throw error;
   }
+};
+// Create events table
+const createEventsTable = async (): Promise<void> => {
+  const query = `
+    CREATE TABLE IF NOT EXISTS events (
+      id SERIAL PRIMARY KEY,
+      title VARCHAR(255) NOT NULL,
+      description TEXT NOT NULL,
+      category VARCHAR(100) NOT NULL,
+      date TIMESTAMPTZ NOT NULL,
+      location TEXT NOT NULL,
+
+      total_seats INTEGER NOT NULL
+        CHECK (total_seats > 0),
+
+      available_seats INTEGER NOT NULL
+        CHECK (
+          available_seats >= 0
+          AND available_seats <= total_seats
+        ),
+
+      price NUMERIC(10, 2) NOT NULL
+        CHECK (price >= 0),
+
+      organizer_id INTEGER NOT NULL
+        REFERENCES users(id),
+
+      created_at TIMESTAMPTZ DEFAULT NOW(),
+      updated_at TIMESTAMPTZ DEFAULT NOW()
+    );
+  `;
+
+  await pool.query(query);
+
+  console.log("Events Table Created Successfully!");
 };
 
 export default pool;
