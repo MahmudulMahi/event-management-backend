@@ -151,7 +151,7 @@ const getAllEvents = async (req: Request, res: Response): Promise<void> => {
 
 // GET /api/v1/events/:id
 const getSingleEvent = async (req: Request, res: Response): Promise<void> => {
-  const id = getValidId(req.params.id!);
+  const id = getValidId(req.params.id! as string);
 
   const result = await eventService.getSingleEvent(id);
 
@@ -164,7 +164,7 @@ const getSingleEvent = async (req: Request, res: Response): Promise<void> => {
 
 // PATCH /api/v1/events/:id
 const updateEvent = async (req: Request, res: Response): Promise<void> => {
-  const id = getValidId(req.params.id!);
+  const id = getValidId(req.params.id! as string);
 
   if (!isObject(req.body)) {
     throw new AppError(400, "Invalid request body");
@@ -193,7 +193,7 @@ const updateEvent = async (req: Request, res: Response): Promise<void> => {
 
 // DELETE /api/v1/events/:id
 const deleteEvent = async (req: Request, res: Response): Promise<void> => {
-  const id = getValidId(req.params.id!);
+  const id = getValidId(req.params.id! as string);
 
   if (!req.user) {
     throw new AppError(401, "You are not authorized");
