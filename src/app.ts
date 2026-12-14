@@ -23,15 +23,17 @@ app.use("/api/v1/auth", authRoute);
 app.use("/api/v1/events", eventRouter);
 app.use("/api/v1/bookings", bookingRouter);
 
-// Global error handler
-app.use(globalErrorHandler);
-
-// Health check route
 app.get("/health", (req: Request, res: Response) => {
   res.status(200).json({
     success: true,
     message: "EventHive server is healthy",
   });
 });
+
+// Global error handler
+
+app.use(globalErrorHandler);
+
+// Health check route
 
 export default app;

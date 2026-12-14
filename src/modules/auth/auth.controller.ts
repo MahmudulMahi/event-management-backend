@@ -47,12 +47,12 @@ const signup = async (req: Request, res: Response) => {
     throw new AppError(400, "Validation Error");
   }
 
-  const result = await authService.signup({
-    name: name.trim(),
-    email: email.trim().toLowerCase(),
-    password,
-    role,
-  });
+const result = await authService.signup({
+  name: name.trim(),
+  email: email.trim().toLowerCase(),
+  password,
+  ...(role !== undefined ? { role } : {}),
+});
 
   res.status(201).json({
     success: true,
