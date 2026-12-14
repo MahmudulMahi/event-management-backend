@@ -2,11 +2,11 @@
   "name": "event-management-backend",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {
-    "start": "node dist/server.js",
-    "dev": "tsx watch ./src/server.ts",
-    "build": "tsup"
-  },
+"scripts": {
+  "start": "node dist/server.js",
+  "dev": "tsx watch ./src/server.ts",
+  "build": "tsup src/server.ts --format esm --out-dir dist"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
